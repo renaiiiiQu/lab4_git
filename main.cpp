@@ -44,10 +44,25 @@ void shellSort(std::vector<int>& numbers) {
     }
 }
 
+void selectionSort(std::vector<int>& numbers) {
+    for (std::size_t position = 0; position + 1 < numbers.size(); ++position) {
+        std::size_t smallest = position;
+        for (std::size_t i = position + 1; i < numbers.size(); ++i) {
+            if (numbers[i] < numbers[smallest]) {
+                smallest = i;
+            }
+        }
+        if (smallest != position) {
+            std::swap(numbers[position], numbers[smallest]);
+        }
+    }
+}
+
 int main() {
-    std::cout << "1. Bubble sort\n2. Insertion sort\n3. Shell sort\nChoose a method: ";
+    std::cout << "1. Bubble sort\n2. Insertion sort\n3. Shell sort\n"
+                 "4. Selection sort\nChoose a method: ";
     int method = 0;
-    if (!(std::cin >> method) || method < 1 || method > 3) {
+    if (!(std::cin >> method) || method < 1 || method > 4) {
         std::cerr << "Invalid sorting method.\n";
         return 1;
     }
@@ -78,6 +93,9 @@ int main() {
             break;
         case 3:
             shellSort(numbers);
+            break;
+        case 4:
+            selectionSort(numbers);
             break;
     }
 
